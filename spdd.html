@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpeedCleaning - Nettoyage professionnel voitures, maisons et meubles</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f9f9f9;
+        }
+        
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+        
+        /* Slider Hero */
+        .hero {
+            position: relative;
+            height: 80vh;
+            overflow: hidden;
+        }
+        
+        .hero-slider {
+            display: flex;
+            width: 300%;
+            height: 100%;
+            animation: slide 12s infinite;
+        }
+        
+        .hero-slide {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .hero-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .hero-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            z-index: 2;
+        }
+        
+        .hero-content div {
+            max-width: 800px;
+            padding: 0 1rem;
+        }
+        
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        @keyframes slide {
+            0%, 30% { transform: translateX(0); }
+            33%, 63% { transform: translateX(-33.333%); }
+            66%, 96% { transform: translateX(-66.666%); }
+            100% { transform: translateX(0); }
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .services {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 1rem;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .service-card:hover .service-img img {
+            transform: scale(1.1);
+        }
+        
+        .service-content {
+            padding: 1.5rem;
+        }
+        
+        .service-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .service-content p {
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+        
+        .price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+        
+        .service-category {
+            margin: 4rem 0 2rem;
+        }
+        
+        .service-category h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+        
+        .about {
+            padding: 5rem 0;
+            background-color: var(--light);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .about-text p {
+            margin-bottom: 1rem;
+        }
+        
+        .about-img {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .contact {
+            padding: 5rem 0;
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        .contact-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .contact-buttons .btn {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .whatsapp-btn {
+            background-color: #25D366 !important;
+        }
+        
+        .email-btn {
+            background-color: #3498db !important;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        
+        .footer-column p,
+        .footer-column a {
+            color: #bbb;
+            margin-bottom: 0.8rem;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 0.5rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-img {
+                order: -1;
+            }
+            
+            .contact-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">Speed<span>Cleaning</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="accueil">
+        <div class="hero-slider">
+            <div class="hero-slide">
+                <img src="https://st3.depositphotos.com/13910344/36282/i/1600/depositphotos_362823924-stock-photo-african-american-man-car-wash.jpg" alt="Nettoyage professionnel">
+            </div>
+            <div class="hero-slide">
+                <img src="https://images.squarespace-cdn.com/content/v1/6509ca8efddd2d5db5c5cc17/e2ec3990-d397-4317-95e7-320a11c85efd/Fete%2BThe%2BVenue%2BOrange%2BCounty%2BWeddings.jpeg" alt="Nettoyage de maison">
+            </div>
+            <div class="hero-slide">
+                <img src="https://cdn.apartmenttherapy.info/image/upload/v1696351319/at/house%20tours/2023-House-Tours/2023-October/miranda-co/tours-brooklyn-miranda-co-8.jpg" alt="Nettoyage automobile">
+            </div>
+        </div>
+        <div class="hero-content">
+            <div>
+                <h1>Nettoyage professionnel pour vos biens précieux</h1>
+                <p>Voitures, maisons, meubles - nous redonnons leur éclat à tous vos biens avec des services de nettoyage professionnels et attentionnés.</p>
+                <a href="#contact" class="btn">Prendre rendez-vous</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos Services</h2>
+            </div>
+            
+            <div class="service-category">
+                <h3>Nettoyage Automobile</h3>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://st3.depositphotos.com/13910344/35985/i/1600/depositphotos_359855400-stock-photo-african-man-professional-car-wash.jpg" alt="Nettoyage intérieur voiture">
+                    </div>
+                    <div class="service-content">
+                        <h3>Nettoyage Intérieur Complet</h3>
+                        <p>Nettoyage en profondeur de l'habitacle, sièges, moquettes, tableau de bord et toutes les surfaces intérieures de votre véhicule.</p>
+                        <p class="price">À partir de 10$</p>
+                        <a href="#contact" class="btn">Réserver</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://st3.depositphotos.com/13910344/36282/i/1600/depositphotos_362823924-stock-photo-african-american-man-car-wash.jpg" alt="Lavage extérieur voiture">
+                    </div>
+                    <div class="service-content">
+                        <h3>Lavage Extérieur Premium</h3>
+                        <p>Lavage haute pression, nettoyage des jantes, traitement des surfaces peintes pour un éclat durable de votre carrosserie.</p>
+                        <p class="price">À partir de 10$</p>
+                        <a href="#contact" class="btn">Réserver</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://plus.unsplash.com/premium_photo-1661497975408-1931b0527326?fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000" alt="Service complet voiture">
+                    </div>
+                    <div class="service-content">
+                        <h3>Forfait Complet Automobile</h3>
+                        <p>Combinaison de nos services intérieur et extérieur pour une voiture comme neuve à l'intérieur comme à l'extérieur.</p>
+                        <p class="price">À partir de 20$</p>
+                        <a href="#contact" class="btn">Réserver</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="service-category">
+                <h3>Nettoyage de Maisons</h3>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Nettoyage maison">
+                    </div>
+                    <div class="service-content">
+                        <h3>Nettoyage Standard</h3>
+                        <p>Nettoyage complet de votre habitation : sols, surfaces, salle de bain, cuisine et pièces à vivre.</p>
+                        <p class="price">À partir de 80€</p>
+                        <a href="#contact" class="btn">Réserver</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Nettoyage profond">
+                    </div>
+                    <div class="service-content">
+                        <h3>Nettoyage en Profondeur</h3>
+                        <p>Nettoyage intensif incluant les recoins, fenêtres, placards et tous les espaces souvent négligés.</p>
+                        <p class="price">À partir de 120€</p>
+                        <a href="#contact" class="btn">Réserver</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Nettoyage après déménagement">
+                    </div>
+                    <div class="service-content">
+                        <h3>Nettoyage Après Déménagement</h3>
+                        <p>Service complet pour préparer votre ancien logement ou le nouveau avant emménagement.</p>
+                        <p class="price">À partir de 150$</p>
+                        <a href="#contact" class="btn">Réserver</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="service-category">
+                <h3>Nettoyage de Meubles</h3>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://cdn.apartmenttherapy.info/image/upload/v1696351319/at/house%20tours/2023-House-Tours/2023-October/miranda-co/tours-brooklyn-miranda-co-8.jpg" alt="Nettoyage canapé">
+                    </div>
+                    <div class="service-content">
+                        <h3>Nettoyage de Canapés</h3>
+                        <p>Nettoyage professionnel de tous types de canapés (tissu, cuir, similicuir) avec traitement anti-taches.</p>
+                        <p class="price">À partir de 70$</p>
+                        <a href="#contact" class="btn">Réserver</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://thumbs.dreamstime.com/z/close-up-professional-mattress-cleaning-process-using-special-vacuum-cleaner-nozzle-hose-person-black-gloves-374829472.jpg" alt="Nettoyage matelas">
+                    </div>
+                    <div class="service-content">
+                        <h3>Nettoyage de Matelas</h3>
+                        <p>Élimination des acariens, bactéries et odeurs pour un sommeil plus sain et confortable.</p>
+                        <p class="price">À partir de 50$</p>
+                        <a href="#contact" class="btn">Réserver</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://www.carpetdiscountwarehouse.com/img/upload/living-room_4.png" alt="Nettoyage tapis">
+                    </div>
+                    <div class="service-content">
+                        <h3>Nettoyage de Tapis</h3>
+                        <p>Nettoyage en profondeur des tapis et moquettes avec extraction de la saleté et désinfection.</p>
+                        <p class="price">À partir de 30$</p>
+                        <a href="#contact" class="btn">Réserver</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+        
+        
+        
+         
+        <div class="service-category">
+                <h3>Nettoyage de Salles de Fête</h3>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.squarespace-cdn.com/content/v1/6509ca8efddd2d5db5c5cc17/e2ec3990-d397-4317-95e7-320a11c85efd/Fete%2BThe%2BVenue%2BOrange%2BCounty%2BWeddings.jpeg" alt="Nettoyage salle de fête">
+                    </div>
+                    <div class="service-content">
+                        <h3>Nettoyage Avant/Après Événement</h3>
+                        <p>Service complet pour rendre votre salle de fête propre avant et après vos événements. Balayage, désinfection, gestion des déchets.</p>
+                        <p class="price">À partir de 150$</p>
+                        <a href="#contact" class="btn">Réserver</a>
+                    </div>
+                </div>
+            </div>
+        
+        
+        
+        
+        
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>À propos de SpeedCleaning</h2>
+                    <p>Fondée en 2022, SpeedCleaning s'est rapidement imposée comme une référence dans le domaine du nettoyage professionnel grâce à son approche minutieuse et ses résultats exceptionnels.</p>
+                    <p>Notre équipe de spécialistes utilise des produits haut de gamme et des techniques innovantes pour redonner à vos biens (voitures, maisons, meubles) leur éclat d'origine, tout en préservant leurs surfaces et matériaux.</p>
+                    <p>Que ce soit pour un entretien régulier ou une remise en état complète, nous nous engageons à fournir un service rapide, efficace et de qualité supérieure.</p>
+                    <a href="#contact" class="btn">Contactez-nous</a>
+                </div>
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Équipe SpeedCleaning">
+                </div>
+            </div>
+        </div>
+              
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contactez-nous</h2>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nom complet</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Téléphone</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service souhaité</label>
+                        <select id="service" required>
+                            <option value="">-- Sélectionnez un service --</option>
+                            <optgroup label="Automobile">
+                                <option value="car_interior">Nettoyage Intérieur Voiture</option>
+                                <option value="car_exterior">Lavage Extérieur Voiture</option>
+                                <option value="car_complete">Forfait Complet Voiture</option>
+                            </optgroup>
+                            <optgroup label="Maison">
+                                <option value="house_standard">Nettoyage Standard Maison</option>
+                                <option value="house_deep">Nettoyage en Profondeur</option>
+                                <option value="house_move">Après Déménagement</option>
+                            </optgroup>
+                            <optgroup label="Meubles">
+                                <option value="furniture_sofa">Nettoyage Canapé</option>
+                                <option value="furniture_mattress">Nettoyage Matelas</option>
+                                <option value="furniture_carpet">Nettoyage Tapis</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message (précisez vos besoins)</label>
+                        <textarea id="message"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Envoyer la demande</button>
+                </form>
+
+                <div class="contact-buttons">
+                    <a id="whatsappBtn" href="#" target="_blank" class="btn whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a id="emailBtn" href="#" class="btn email-btn">
+                        <i class="fas fa-envelope"></i> Email
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>SpeedCleaning</h3>
+                    <p>Le service de nettoyage professionnel qui redonne à vos biens leur éclat d'origine, rapidement et efficacement.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Nos Services</h3>
+                    <a href="#">Nettoyage Automobile</a>
+                    <a href="#">Nettoyage de Maisons</a>
+                    <a href="#">Nettoyage de Meubles</a>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> kolwezi ....</p>
+                    <p><i class="fas fa-phone"></i> +243 970797972</p>
+                    <p><i class="fas fa-envelope"></i> contact@speedcleaning.fr</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Horaires</h3>
+                    <p>Lundi - Vendredi: 8h - 19h</p>
+                    <p>Samedi: 9h - 18h</p>
+                    <p>Dimanche: 10h - 16h</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2022 SpeedCleaning. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Font Awesome pour les icônes -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value.trim();
+
+            const serviceText = document.querySelector(`#service option[value="${service}"]`).textContent;
+            
+            const finalMessage = `Demande de service SpeedCleaning%0A%0A👤 Nom: ${name}%0A📞 Téléphone: ${phone}%0A✉️ Email: ${email}%0A🧼 Service: ${serviceText}%0A📝 Message: ${message}`;
+
+            // WhatsApp
+            const whatsappURL = `https://wa.me/243970797972?text=` + finalMessage;
+            document.getElementById('whatsappBtn').href = whatsappURL;
+
+            // Email
+            const emailURL = `mailto:djuniossbks@gmail.com?subject=Demande de nettoyage - ${serviceText}&body=` + finalMessage.replace(/%0A/g, '%0D%0A');
+            document.getElementById('emailBtn').href = emailURL;
+        });
+    </script>
+</body>
+</html>
