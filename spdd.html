@@ -452,6 +452,65 @@
                 flex-direction: column;
             }
         }
+        
+        
+        
+        
+        
+        
+          .social-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .social-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .social-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .social-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .social-card.tiktok .social-icon {
+            color: #000000;
+        }
+        
+        .social-card.facebook .social-icon {
+            color: #3b5998;
+        }
+        
+        .social-card.instagram .social-icon {
+            color: #e4405f;
+        }
+        
+        .social-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .social-card a {
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+       
     </style>
 </head>
 <body>
@@ -507,7 +566,7 @@
                     <div class="service-content">
                         <h3>Nettoyage Intérieur Complet</h3>
                         <p>Nettoyage en profondeur de l'habitacle, sièges, moquettes, tableau de bord et toutes les surfaces intérieures de votre véhicule.</p>
-                        <p class="price">À partir de 10$</p>
+                        
                         <a href="#contact" class="btn">Réserver</a>
                     </div>
                 </div>
@@ -519,7 +578,7 @@
                     <div class="service-content">
                         <h3>Lavage Extérieur Premium</h3>
                         <p>Lavage haute pression, nettoyage des jantes, traitement des surfaces peintes pour un éclat durable de votre carrosserie.</p>
-                        <p class="price">À partir de 10$</p>
+                        
                         <a href="#contact" class="btn">Réserver</a>
                     </div>
                 </div>
@@ -531,7 +590,7 @@
                     <div class="service-content">
                         <h3>Forfait Complet Automobile</h3>
                         <p>Combinaison de nos services intérieur et extérieur pour une voiture comme neuve à l'intérieur comme à l'extérieur.</p>
-                        <p class="price">À partir de 20$</p>
+                        
                         <a href="#contact" class="btn">Réserver</a>
                     </div>
                 </div>
@@ -548,7 +607,7 @@
                     <div class="service-content">
                         <h3>Nettoyage Standard</h3>
                         <p>Nettoyage complet de votre habitation : sols, surfaces, salle de bain, cuisine et pièces à vivre.</p>
-                        <p class="price">À partir de 80€</p>
+                      
                         <a href="#contact" class="btn">Réserver</a>
                     </div>
                 </div>
@@ -560,7 +619,7 @@
                     <div class="service-content">
                         <h3>Nettoyage en Profondeur</h3>
                         <p>Nettoyage intensif incluant les recoins, fenêtres, placards et tous les espaces souvent négligés.</p>
-                        <p class="price">À partir de 120€</p>
+                       
                         <a href="#contact" class="btn">Réserver</a>
                     </div>
                 </div>
@@ -572,7 +631,7 @@
                     <div class="service-content">
                         <h3>Nettoyage Après Déménagement</h3>
                         <p>Service complet pour préparer votre ancien logement ou le nouveau avant emménagement.</p>
-                        <p class="price">À partir de 150$</p>
+                       
                         <a href="#contact" class="btn">Réserver</a>
                     </div>
                 </div>
@@ -589,7 +648,7 @@
                     <div class="service-content">
                         <h3>Nettoyage de Canapés</h3>
                         <p>Nettoyage professionnel de tous types de canapés (tissu, cuir, similicuir) avec traitement anti-taches.</p>
-                        <p class="price">À partir de 70$</p>
+                        
                         <a href="#contact" class="btn">Réserver</a>
                     </div>
                 </div>
@@ -601,7 +660,7 @@
                     <div class="service-content">
                         <h3>Nettoyage de Matelas</h3>
                         <p>Élimination des acariens, bactéries et odeurs pour un sommeil plus sain et confortable.</p>
-                        <p class="price">À partir de 50$</p>
+                        
                         <a href="#contact" class="btn">Réserver</a>
                     </div>
                 </div>
@@ -613,7 +672,7 @@
                     <div class="service-content">
                         <h3>Nettoyage de Tapis</h3>
                         <p>Nettoyage en profondeur des tapis et moquettes avec extraction de la saleté et désinfection.</p>
-                        <p class="price">À partir de 30$</p>
+                       
                         <a href="#contact" class="btn">Réserver</a>
                     </div>
                 </div>
@@ -636,7 +695,7 @@
                     <div class="service-content">
                         <h3>Nettoyage Avant/Après Événement</h3>
                         <p>Service complet pour rendre votre salle de fête propre avant et après vos événements. Balayage, désinfection, gestion des déchets.</p>
-                        <p class="price">À partir de 150$</p>
+                        
                         <a href="#contact" class="btn">Réserver</a>
                     </div>
                 </div>
@@ -724,6 +783,53 @@
             </div>
         </div>
     </section>
+    
+    
+    
+    
+
+ <section class="social-section" id="social">
+        <div class="container">
+            <div class="section-title">
+                <h2>Suivez-nous sur les réseaux sociaux</h2>
+            </div>
+            <div class="social-container">
+                <p>Restez connecté avec SpeedCleaning pour découvrir nos dernières réalisations, promotions exclusives et conseils d'entretien.</p>
+                <div class="social-grid">
+                    <div class="social-card tiktok">
+                        <div class="social-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="50" height="50"><path fill="currentColor" d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg>
+                        </div>
+                        <h3>TikTok</h3>
+                        <p>Découvrez nos vidéos de nettoyage satisfaisantes et nos astuces en action.</p>
+                        <a href="https://vm.tiktok.com/ZSHnj9rQLgm69-eVXX6/" target="_blank">@speedcleaning</a>
+                    </div>
+                    
+                    <div class="social-card facebook">
+                        <div class="social-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" width="50" height="50"><path fill="currentColor" d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>
+                        </div>
+                        <h3>Facebook</h3>
+                        <p>Rejoignez notre communauté et consultez nos avis clients.</p>
+                        <a href="https://www.facebook.com/profile.php?id=61550952510154" target="_blank">SpeedCleaning</a>
+                    </div>
+                    
+                    <div class="social-card instagram">
+                        <div class="social-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="50" height="50"><path fill="currentColor" d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.6-74.7-74.7s33.6-74.7 74.7-74.7 74.7 33.6 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
+                        </div>
+                        <h3>Instagram</h3>
+                        <p>Suivez nos transformations avant/après et nos coulisses.</p>
+                        <a href="https://www.instagram.com/speed838" target="_blank">@speed838</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
 
     <footer>
         <div class="container">
@@ -732,11 +838,26 @@
                     <h3>SpeedCleaning</h3>
                     <p>Le service de nettoyage professionnel qui redonne à vos biens leur éclat d'origine, rapidement et efficacement.</p>
                     <div class="social-links">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="https://vm.tiktok.com/ZSHnj9rQLgm69-eVXX6/" target="_blank" aria-label="TikTok">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="20" height="20"><path fill="white" d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg>
+                        </a>
+                        <a href="https://www.facebook.com/profile.php?id=61550952510154" target="_blank" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" width="20" height="20"><path fill="white" d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>
+                        </a>
+                        <a href="https://www.instagram.com/speed838" target="_blank" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="20" height="20"><path fill="white" d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.6-74.7-74.7s33.6-74.7 74.7-74.7 74.7 33.6 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
+                        </a>
                     </div>
                 </div>
+                
+                
+                
+             
+                
+                
+                
+                
+                
                 <div class="footer-column">
                     <h3>Nos Services</h3>
                     <a href="#">Nettoyage Automobile</a>
@@ -746,7 +867,7 @@
                 <div class="footer-column">
                     <h3>Contact</h3>
                     <p><i class="fas fa-map-marker-alt"></i> kolwezi ....</p>
-                    <p><i class="fas fa-phone"></i> +243 970797972</p>
+                    <p><i class="fas fa-phone"></i>+243978880819</p>
                     <p><i class="fas fa-envelope"></i> contact@speedcleaning.fr</p>
                 </div>
                 <div class="footer-column">
@@ -780,7 +901,7 @@
             const finalMessage = `Demande de service SpeedCleaning%0A%0A👤 Nom: ${name}%0A📞 Téléphone: ${phone}%0A✉️ Email: ${email}%0A🧼 Service: ${serviceText}%0A📝 Message: ${message}`;
 
             // WhatsApp
-            const whatsappURL = `https://wa.me/243970797972?text=` + finalMessage;
+            const whatsappURL = `https://wa.me/243978880819?text=` + finalMessage;
             document.getElementById('whatsappBtn').href = whatsappURL;
 
             // Email
